@@ -1,0 +1,42 @@
+# GhostEmperor - Demodex Rootkit Lab
+
+## Scenario
+This lab focused on investigating a sophisticated cyber espionage campaign linked to the threat actor **GhostEmperor** (later tracked as Salt Typhoon / Earth Estries). The analysis included email artifacts, malware samples, and threat reports mapping the techniques used by the adversary.
+
+---
+
+## Findings
+
+1. **Threat Actor Name (2021):** GhostEmperor  
+2. **Malware Name:** Demodex  
+3. **Malware Type:** Rootkit  
+4. **First Stage:** Malicious PowerShell dropper  
+   - **Encryption Used for Obfuscation:** AES  
+5. **Persistence / Evasion:** The malware uses **Input/Output Control (IOCTL) codes** to manipulate kernel operations.  
+   - **IOCTL code used to hide its service in `services.exe`:** `0x220300`
+
+---
+
+## MITRE ATT&CK Mapping
+
+- **Execution** → [T1059.001] PowerShell  
+- **Defense Evasion** → [T1140] Deobfuscate/Decode Files or Information  
+- **Persistence** → [T1547] Boot or Logon Autostart Execution  
+- **Privilege Escalation** → [T1068] Exploitation for Privilege Escalation  
+- **Defense Evasion** → [T1014] Rootkit  
+
+---
+
+## Key Insights
+
+- The **AES-obfuscated PowerShell dropper** was the entry point, showcasing advanced techniques to bypass detection.  
+- **Demodex** acts as a **rootkit**, hooking into kernel-level components to hide services, processes, and artifacts from system monitoring.  
+- The use of **custom IOCTL codes** demonstrates the actor’s deep technical expertise in manipulating Windows internals.  
+- Attribution points to **GhostEmperor**, a Nation-State-backed group, showing long-term persistence and stealthy C2 communications.  
+
+---
+
+## Conclusion
+This lab illustrates how advanced persistent threat (APT) actors leverage **multi-stage loaders, rootkits, and obfuscation** to maintain covert access within victim environments. Defenders must monitor for **PowerShell anomalies, unusual IOCTL activity, and rootkit behaviors** to detect such sophisticated campaigns.
+
+---
